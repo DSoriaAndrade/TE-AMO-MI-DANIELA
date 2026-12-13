@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <title>PARA EL AMOR DE MI VIDA ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<audio id="musica-fondo" loop preload="auto">
+    <source src="assets/audio/musica-juego.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 1. LOGIN -->
+<section id="sec-login" class="pantalla activa">
+    <canvas id="login-memory-canvas" aria-hidden="true"></canvas>
+    <div class="login-photo-wash"></div>
+    <div class="login-scene">
+        <div class="login-glow"></div>
+        <div class="login-card">
+            <h1>La coincidencia<br><span>más bonita</span><br><span class="login-signature">DyD</span> ❤️</h1>
+            <p>Y tu recuerdas nuestra fecha especial?.</p>
+            <label for="fecha-login">Nuestra fecha</label>
+            <input type="date" id="fecha-login">
+            <button class="btn btn-primary" onclick="validarFecha()">Entrar</button>
+            <p id="error-login" class="error"></p>
+        </div>
+    </div>
+</section>
+
+<!-- 2. CARGANDO -->
+<section id="sec-cargando" class="pantalla">
+    <img id="loading-photo" class="loading-photo" src="assets/img/foto1.jpg" alt="Un recuerdo de Daniela y Daniel">
+    <div class="loading-photo-shade"></div>
+    <div class="loading-topline">
+        <span class="loading-monogram">DyD</span>
+        <span>UNA HISTORIA HECHA DE MOMENTOS</span>
+    </div>
+    <div class="loading-story">
+        <div class="loading-counter">RECUERDO <span id="loading-number">01</span> <i>/ 19</i></div>
+        <h2 id="texto-cargando">Preparando nuestros recuerdos</h2>
+        <p id="loading-caption">Cada foto guarda un pedacito de nosotros. ❤️</p>
+        <div class="loading-track"><span id="loading-progress"></span></div>
+        <p id="loading-subtitle" class="loading-subtitle">Un momento, estoy juntando nuestra historia.</p>
+        <button id="btn-broma" class="btn btn-primary oculto" onclick="irAVideo1()">Continuar nuestra historia <span>❤️</span></button>
+    </div>
+    <div class="loading-footnote">HECHO CON AMOR · DYD</div>
+</section>
+
+<!-- 3. VIDEO 1 -->
+<section id="sec-video1" class="pantalla modo-video">
+    <div class="cinema-label"><span>01</span> Nuestro comienzo</div>
+    <video id="video1" playsinline preload="auto">
+        <source src="assets/video/video1.mp4" type="video/mp4">
+    </video>
+    <div class="cinema-shade"></div>
+    <button id="video1-sound" class="video-sound" onclick="activarSonido('video1')">🔊 Activar sonido</button>
+</section>
+
+<!-- 4. INTRO JUEGO -->
+<section id="sec-intro-juego" class="pantalla">
+    <div class="game-intro">
+        <div class="game-intro-copy">
+            <div class="game-intro-kicker"><span>UNA AVENTURA DE DyD</span><span>TE AMO</span></div>
+            <h2>¿Lista para<br><em>nuestro juego?</em> <span>♥</span></h2>
+            <p>Elige tu música y modo, y ayuda a Daniela a recoger los 10 corazones mientras Daniel la persigue entre las plataformas.</p>
+
+            <div class="game-setup">
+                <div class="setup-heading">ELIGE LA MÚSICA <span>toca para escuchar</span></div>
+                <div class="music-choices" role="group" aria-label="Elige la música del juego">
+                    <button class="music-choice" data-track="0" aria-pressed="false" onclick="seleccionarMusica(0)">
+                        <span class="choice-icon">♫</span>
+                        <span><strong>Nuestra música</strong><small>La melodía original</small></span>
+                        <span class="choice-check">✓</span>
+                    </button>
+                    <button class="music-choice" data-track="1" aria-pressed="false" onclick="seleccionarMusica(1)">
+                        <span class="choice-icon">♪</span>
+                        <span><strong>Nuestro trauma</strong><small>La otra canción</small></span>
+                        <span class="choice-check">✓</span>
+                    </button>
+                </div>
+                <p id="music-choice-status" class="setup-status" aria-live="polite">Elige una canción para poder empezar.</p>
+
+                <div class="setup-heading mode-heading">MODO DE JUEGO</div>
+                <div class="mode-choices" role="group" aria-label="Elige el modo de juego">
+                    <button class="mode-choice selected" data-mode="normal" aria-pressed="true" onclick="seleccionarModoJuego('normal')">
+                        <strong>Normal</strong><small>Salta y usa golpes cuando Daniel se acerque.</small>
+                    </button>
+                    <button class="mode-choice" data-mode="me-odias" aria-pressed="false" onclick="seleccionarModoJuego('me-odias')">
+                        <strong>¿Me odias? 😈</strong><small>Lánzale un osito de peluche con F o el botón.</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mini-rules">
+                <div><span>← →</span><small>Moverse</small></div>
+                <div><span>SPACE</span><small>Saltar</small></div>
+                <div><span>Z / X</span><small>Golpear cerca</small></div>
+            </div>
+
+            <button id="start-game-button" class="btn btn-primary btn-large" onclick="iniciarJuegoConstelacion()" disabled>
+                Empezar a jugar <span>→</span>
+            </button>
+            <div class="game-intro-note">10 corazones <i>·</i> 3 oportunidades <i>·</i> mucho amor</div>
+        </div>
+
+        <div class="game-intro-art">
+            <img src="assets/img/foto5.jpg" alt="Daniela y Daniel celebrando juntos">
+            <div class="game-intro-art-shade"></div>
+            <div class="game-art-top"><span>♥</span> UN RECUERDO NUESTRO</div>
+            <div class="game-art-caption"><span>Daniela &amp; Daniel</span><small>Qué suerte encontrarnos. Qué bonito seguir eligiéndonos.</small></div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. JUEGO -->
+<section id="sec-juego" class="pantalla game-screen">
+    <div class="game-shell">
+        <div class="hud">
+            <div class="hud-left">
+                <div class="hud-pill">
+                    <span class="hud-label">PROGRESO</span>
+                    <strong id="hud-distancia">0 / 10</strong>
+                </div>
+                <div class="hud-pill">
+                    <span class="hud-label">CORAZONES</span>
+                    <strong id="hud-corazones">❤️❤️❤️</strong>
+                </div>
+            </div>
+
+            <div class="hud-center">
+                <div class="chapter-name">DANIELA CONTRA DANIEL</div>
+                <div class="power-meter">
+                    <span id="power-fill"></span>
+                </div>
+            </div>
+
+            <div class="hud-right">
+                <div class="hud-pill">
+                    <span class="hud-label">PUNTOS</span>
+                    <strong id="hud-puntos">0000</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-stage-wrap">
+            <canvas id="gameCanvas"></canvas>
+            <div id="game-message" class="game-message hidden"></div>
+
+            <div class="mobile-controls">
+                <div class="joystick" id="game-joystick" aria-label="Joystick para mover a Daniela">
+                    <div class="joystick-ring"></div>
+                    <div class="joystick-knob" id="joystick-knob"></div>
+                </div>
+                <div class="action-controls">
+                    <button id="jump-button" class="action-button jump-button" aria-label="Saltar">
+                        <span>↑</span><small>SALTAR</small>
+                    </button>
+                    <button id="punch-button" class="action-button punch-button hidden" aria-label="Golpear a Daniel">
+                        <span>★</span><small>GOLPEAR</small>
+                    </button>
+                    <button id="throw-button" class="action-button throw-button hidden" aria-label="Lanzar un osito a Daniel">
+                        <span>🧸</span><small>LANZAR</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-footer">
+            <span id="powerup-status">Busca una energía especial.</span>
+            <span>ESC para pausar</span>
+        </div>
+    </div>
+</section>
+
+<!-- 6. RECUERDOS / GALAXIA -->
+<section id="sec-recuerdos" class="pantalla recuerdos-screen">
+    <div class="galaxy-stars"></div>
+    <div class="memory-title">Te Amo <span>💗</span></div>
+    <div class="memory-heart" aria-hidden="true">♡</div>
+    <div class="memory-horizon" aria-hidden="true"></div>
+    <div class="memory-rain" aria-hidden="true"></div>
+    <div id="contenedor-recuerdos" class="galaxy-photos"></div>
+
+    <div class="recuerdos-bottom">
+        <button class="btn btn-primary" onclick="irAFinal()">
+            Terminar recorrido ❤️
+        </button>
+    </div>
+</section>
+
+<!-- 7. DESPEDIDA -->
+<section id="sec-despedida" class="pantalla farewell-screen">
+    <div class="goodbye-note">
+        <div class="eyebrow">ANTES DE DESPEDIRME</div>
+        <h1>Quizás ya no sientas lo mismo...</h1>
+        <p>Antes de cerrar este recorrido, quizás pensaste que desde ese dia te olvide nunca fue asi aqui esta la prueba.</p>
+        <button class="btn btn-primary" onclick="reproducirVideoDespedida()">Ver el recuerdo <span>→</span></button>
+    </div>
+</section>
+
+<!-- 8. VIDEO DE DESPEDIDA -->
+<section id="sec-video-final" class="pantalla modo-video final-video-screen">
+    <video id="video-final" playsinline preload="none">
+        <source src="assets/video/Screenrecorder-2026-12-13-13-59-10-388.mp4" type="video/mp4">
+    </video>
+    <div class="cinema-shade"></div>
+    <button id="video-final-sound" class="video-sound oculto" onclick="activarSonido('video-final')">🔊 Activar sonido</button>
+    <p id="final-video-error" class="final-video-error oculto" aria-live="polite"></p>
+    <button id="final-video-retry" class="btn btn-primary final-video-retry oculto" onclick="reproducirVideoDespedida()">Reproducir el video</button>
+    <button id="final-video-next" class="btn btn-primary final-video-next oculto" onclick="irANavidad()">Continuar ❤️</button>
+</section>
+
+<!-- 9. FINAL DE NAVIDAD -->
+<section id="sec-final" class="pantalla christmas-screen">
+    <div class="christmas-content">
+        <img class="christmas-image" src="assets/img/navidad.jpeg" alt="Daniel y Daniela celebran la Navidad juntos">
+        <article class="christmas-letter">
+            <h1>D y D</h1>
+            <p>Quizá tus sentimientos cambiaron y eso me dolió, pero respeto lo que sientes y tu decisión.Solo compartir una despedida sincera. Sinceramente no creo poderte olvidar nunca hay muchas cosas que vivi por primera vez contigo </p>
+            <p>Gracias por estos casi nueve meses y por cada momento que compartimos. Me enamoré de ti de una manera que nunca había vivido. Sé que cometí errores; lamento no haber sabido mostrarte mejor que quería que estuviéramos del mismo lado, afrontando las dificultades juntos.</p>
+            <p>Me llevo con cariño todo lo que vivimos y las primeras veces que compartí contigo solonos falto entendernos mejor porque si fuimos hechos uno para el otro recuerdas la coincidencia mas grande?? Daniela y Daniel. Si este es nuestro final, quiero despedirme diciéndote que te amo y que agradezco cada recuerdo. Deseo de corazón que seas feliz. Pues ahora anuestro trauma es vivir uno sin el otro mi Dani hermosa. Feliz Navidad adelantado en otra vida estaremos asi como en la imagen, Daniela. Gracias por todo nunca olvides que te amo y te juro es el amor mas puro y sincero TE AMO MI BB de tu mono parami monita .</p>
+        </article>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1450,7 +1450,7 @@ function showGameMessage(title, text, buttonText, callback, allowClose = true) {
     box.classList.remove("hidden");
     box.innerHTML = `
         <div class="message-card">
-            <div class="eyebrow">ESCAPE MODE</div>
+            <div class="eyebrow">MODO AVENTURA</div>
             <h3>${title}</h3>
             <p>${text}</p>
             <button class="btn btn-primary" id="game-message-btn">${buttonText}</button>
@@ -2229,9 +2229,10 @@ function generarRecuerdos() {
     for (let i = 0; i < total; i++) {
         const card = document.createElement("article");
         card.className = "recuerdo";
-        card.style.animationDelay = `${i * 32}ms, ${-(i % 13) * 370}ms`;
-        card.style.setProperty("--float-x", `${Math.sin(i * 1.7) * 9}px`);
-        card.style.setProperty("--float-y", `${-(12 + (i % 4) * 4)}px`);
+        card.style.animationDelay = `${i * 32}ms, ${-(i % 13) * 310}ms`;
+        card.style.setProperty("--float-x", `${Math.sin(i * 1.7) * 18}px`);
+        card.style.setProperty("--float-y", `${-(18 + (i % 4) * 5)}px`);
+        card.style.setProperty("--float-rotation", `${Math.sin(i * 1.3) * 5}deg`);
 
         const row = i % 3;
         const column = Math.floor(i / 3);
